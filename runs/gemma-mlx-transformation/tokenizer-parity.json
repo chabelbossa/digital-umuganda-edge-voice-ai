@@ -1,0 +1,27 @@
+[
+  {
+    "input_id": "read-date",
+    "identical": true,
+    "input_tokens": 70
+  },
+  {
+    "input_id": "read-count",
+    "identical": true,
+    "input_tokens": 72
+  },
+  {
+    "input_id": "summary",
+    "identical": true,
+    "input_tokens": 89
+  },
+  {
+    "input_id": "exact-words",
+    "identical": true,
+    "input_tokens": 58
+  },
+  {
+    "input_id": "ordered-names",
+    "identical": true,
+    "input_tokens": 74
+  }
+]

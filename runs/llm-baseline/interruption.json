@@ -1,0 +1,4 @@
+{
+  "reason": "Pause BF16 evaluation to run local 4-bit conversion and benchmark with no concurrent model workloads.",
+  "observations_before_interrupt": 8
+}

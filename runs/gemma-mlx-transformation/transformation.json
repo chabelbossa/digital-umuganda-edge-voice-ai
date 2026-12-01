@@ -1,0 +1,39 @@
+{
+  "source": {
+    "repository": "google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "revision": "b6ed86275a6a5735884e208bfed95b445a684ca2",
+    "artifact": "model.safetensors",
+    "bytes": 23919549408,
+    "sha256": "26f2cee4292298a3f9f92209643c37c80e34e011381e22434088870d9439a0a0"
+  },
+  "source_bytes": 23919549408,
+  "source_sha256": "26f2cee4292298a3f9f92209643c37c80e34e011381e22434088870d9439a0a0",
+  "conversion_command": "mlx_lm convert --hf-path models/gemma-source --mlx-path models/gemma-mlx-q4 --quantize --q-mode affine --q-bits 4 --q-group-size 64 --dtype bfloat16",
+  "libraries": "mlx==0.32.5, mlx-lm==0.32.2, transformers==5.10.1",
+  "output": "text-only MLX Safetensors shards",
+  "nominal_weight_bits": 4,
+  "group_size": 64,
+  "other_weights_dtype": "bfloat16",
+  "reported_effective_bits_per_weight": 4.501,
+  "output_bytes": 6699161758,
+  "output_shards": [
+    {
+      "file": "model-00001-of-00002.safetensors",
+      "bytes": 5351756664,
+      "sha256": "ade5d685f4b4268093d73b2a2b40035eda6c5633849bea266dcf696cc4c667f3"
+    },
+    {
+      "file": "model-00002-of-00002.safetensors",
+      "bytes": 1347405094,
+      "sha256": "408f0e49277e2c16b72332e2c76f6668c2c229ba75cd15388e3656d5c2da328b"
+    }
+  ],
+  "weight_file_bytes_percent_change": -71.99294332961207,
+  "chat_template_and_generation_config_unchanged_by_byte_comparison": true,
+  "outbound_network_denied_during_conversion": true,
+  "source_language_tensor_payload_bytes": 23814700640,
+  "source_audio_vision_tensor_payload_bytes": 104759808,
+  "source_safetensors_header_and_prefix_bytes": 88960,
+  "identical_prompt_token_ids_verified": true,
+  "tokenizer_parity_evidence_sha256": "1313a98f9f2281ac77935e0832b0083c2d41ba927670d9761df6a8ee156b56ff"
+}

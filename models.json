@@ -1,0 +1,16 @@
+{
+  "asr": {
+    "repository": "DigitalUmuganda/Mbaza-ASR-Afrivoice-660h",
+    "revision": "b0f6082dd0cbeea46e8b99ad01baf0712e41691b",
+    "artifact": "Mbaza-ASR-Afrivoice-660h.nemo",
+    "bytes": 486707200,
+    "sha256": "fe4de5a3988e138d4b939bfa3a7cdacb511f2adec21821d78ff4886a22a68d95"
+  },
+  "llm": {
+    "repository": "google/gemma-4-12B-it-qat-q4_0-unquantized",
+    "revision": "b6ed86275a6a5735884e208bfed95b445a684ca2",
+    "artifact": "model.safetensors",
+    "bytes": 23919549408,
+    "sha256": "26f2cee4292298a3f9f92209643c37c80e34e011381e22434088870d9439a0a0"
+  }
+}

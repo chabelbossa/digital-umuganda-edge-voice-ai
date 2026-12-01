@@ -1,0 +1,9 @@
+[project]
+name = "digital-umuganda-voice-assessment"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["psutil==7.2.2"]
+
+[project.optional-dependencies]
+asr = ["nemo_toolkit[asr]==2.6.0", "pyarrow==22.0.0"]
+staging = ["huggingface-hub==0.36.2"]

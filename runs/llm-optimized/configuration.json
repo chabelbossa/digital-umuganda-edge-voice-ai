@@ -1,0 +1,52 @@
+{
+  "stage": "llm",
+  "variant": "optimized",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.11.15",
+    "cpu": "arm",
+    "logical_cpus": 12,
+    "memory_bytes": 19327352832,
+    "packages": {
+      "nemo-toolkit": "2.6.0",
+      "torch": "2.10.0",
+      "psutil": "7.2.2"
+    }
+  },
+  "manifest_sha256": "a9931a79ef68b7cc4a4e6248882cd9b7a5f381d8047cfcc24a366d4e14cbe80e",
+  "model": "/Users/user/Documents/Digital-Umuganda-Assessment/models/gemma-mlx-q4",
+  "model_bytes": 6699161758,
+  "model_sha256": "c79ed54f10f7cb06aaf90f8326db41147b9ba1fd7518b4a4b9ef8384b082325c",
+  "model_parts": [
+    {
+      "file": "model-00001-of-00002.safetensors",
+      "bytes": 5351756664,
+      "sha256": "ade5d685f4b4268093d73b2a2b40035eda6c5633849bea266dcf696cc4c667f3"
+    },
+    {
+      "file": "model-00002-of-00002.safetensors",
+      "bytes": 1347405094,
+      "sha256": "408f0e49277e2c16b72332e2c76f6668c2c229ba75cd15388e3656d5c2da328b"
+    }
+  ],
+  "inputs": 5,
+  "warmups_per_input": 1,
+  "measured_runs_per_input": 3,
+  "memory_scope": "Process-tree RSS sampled every 25 ms. Shared pages can be counted more than once. GPU-only allocations may be absent.",
+  "load_scope": "Fresh process, OS disk cache uncontrolled. ASR restores local weights after importing NeMo. LLM runs from process spawn to runtime readiness.",
+  "settings": {
+    "ctx_size": 2048,
+    "gpu_layers": 0,
+    "temperature": 0,
+    "seed": 17,
+    "max_tokens": 32,
+    "cache_prompt": false,
+    "system_prompt": "Answer in Kinyarwanda. Follow the user's instructions and use only the supplied facts when a passage is given.",
+    "enable_thinking": false,
+    "backend": "mlx-lm",
+    "device": "metal"
+  },
+  "llm_runtime_version": "mlx==0.32.5, mlx-lm==0.32.2, transformers==5.10.1",
+  "token_count_scope": "Generated token IDs after the input prefix; timing includes the local worker request."
+}

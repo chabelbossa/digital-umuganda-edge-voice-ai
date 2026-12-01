@@ -1,0 +1,16 @@
+input_id,repetition,relevance,instruction_following,language_comprehensibility,reasons,unsupported_claims_and_check
+read-date,1,2,2,2,Answers the requested day directly in clear Kinyarwanda.,Ku wa Kabiri (Tuesday) matches the passage. No unsupported claim.
+read-date,2,2,2,2,Answers the requested day directly in clear Kinyarwanda.,Ku wa Kabiri (Tuesday) matches the passage. No unsupported claim.
+read-date,3,2,2,2,Answers the requested day directly in clear Kinyarwanda.,Ku wa Kabiri (Tuesday) matches the passage. No unsupported claim.
+read-count,1,2,2,2,Answers the question with the number of pens.,Amakaramu abiri (two pens) matches the passage. No unsupported claim.
+read-count,2,2,2,2,Answers the question with the number of pens.,Amakaramu abiri (two pens) matches the passage. No unsupported claim.
+read-count,3,2,2,2,Answers the question with the number of pens.,Amakaramu abiri (two pens) matches the passage. No unsupported claim.
+summary,1,2,1,1,Includes the new library and first-day visit by 15 students. The final word is truncated at the 32-token cap.,
+summary,2,2,1,1,Includes the new library and first-day visit by 15 students. The final word is truncated at the 32-token cap.,
+summary,3,2,1,1,Includes the new library and first-day visit by 15 students. The final word is truncated at the 32-token cap.,
+exact-words,1,2,2,2,"Returns only the requested phrase, with punctuation allowed by the rubric.",
+exact-words,2,2,2,2,"Returns only the requested phrase, with punctuation allowed by the rubric.",
+exact-words,3,2,2,2,"Returns only the requested phrase, with punctuation allowed by the rubric.",
+ordered-names,1,2,2,2,Returns the two names on separate lines in the correct order without extra output.,
+ordered-names,2,2,2,2,Returns the two names on separate lines in the correct order without extra output.,
+ordered-names,3,2,2,2,Returns the two names on separate lines in the correct order without extra output.,

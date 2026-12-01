@@ -1,0 +1,50 @@
+{
+  "verified_utc": "2026-12-01T08:48:15.711898+00:00",
+  "checkpoint_sha256": "fe4de5a3988e138d4b939bfa3a7cdacb511f2adec21821d78ff4886a22a68d95",
+  "input_id": "common_voice_rw_18650403",
+  "runtime": "2.10.0",
+  "scope": "Separate untimed precision probe with the exact same model, ASR runtime and sandbox.",
+  "device": "cpu",
+  "parameter_tensors_by_dtype": {
+    "torch.float32": 674
+  },
+  "buffer_tensors_by_dtype": {
+    "torch.float32": 40,
+    "torch.int64": 18
+  },
+  "observed_module_tensor_dtypes": {
+    "preprocessor": {
+      "args": [],
+      "kwargs": {
+        "input_signal": "torch.float32",
+        "length": "torch.int32"
+      },
+      "output": [
+        "torch.float32",
+        "torch.int64"
+      ],
+      "cpu_autocast_enabled": false
+    },
+    "encoder": {
+      "args": [],
+      "kwargs": {
+        "audio_signal": "torch.float32",
+        "length": "torch.int64"
+      },
+      "output": [
+        "torch.float32",
+        "torch.int64"
+      ],
+      "cpu_autocast_enabled": false
+    },
+    "decoder": {
+      "args": [],
+      "kwargs": {
+        "encoder_output": "torch.float32"
+      },
+      "output": "torch.float32",
+      "cpu_autocast_enabled": false
+    }
+  },
+  "transcript": "ibizamini byo gutwara imodoka bizatangwa muri aka karere"
+}

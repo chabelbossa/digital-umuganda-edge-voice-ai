@@ -1,0 +1,16 @@
+{
+  "measured_runs": 15,
+  "median_inference_seconds": 1.1534455830114894,
+  "peak_rss_bytes": 1631256576,
+  "memory_sample_coverage": 15,
+  "unstable_output_ids": [],
+  "per_input_median_seconds": {
+    "read-date": 1.2224844579905039,
+    "read-count": 1.1534455830114894,
+    "summary": 2.2677448749891482,
+    "exact-words": 0.7610434999951394,
+    "ordered-names": 0.8289707500080112
+  },
+  "median_generated_tokens_per_wall_second": 9.197897360722097,
+  "load_seconds": 3.468178708993946
+}

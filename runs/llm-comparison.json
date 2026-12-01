@@ -1,0 +1,87 @@
+{
+  "stage": "llm",
+  "manifest_sha256": "a9931a79ef68b7cc4a4e6248882cd9b7a5f381d8047cfcc24a366d4e14cbe80e",
+  "model_bytes": {
+    "baseline": 23919549408,
+    "optimized": 6699161758,
+    "absolute_change": -17220387650,
+    "percent_change": -71.99294332961207
+  },
+  "load_seconds": {
+    "baseline": 5.932093708004686,
+    "optimized": 3.468178708993946,
+    "absolute_change": -2.46391499901074,
+    "percent_change": -41.53533508221501
+  },
+  "median_inference_seconds": {
+    "baseline": 496.30737633300305,
+    "optimized": 1.1534455830114894,
+    "absolute_change": -495.15393074999156,
+    "percent_change": -99.76759451138248
+  },
+  "peak_rss_bytes": {
+    "baseline": 8128561152,
+    "optimized": 1631256576,
+    "absolute_change": -6497304576,
+    "percent_change": -79.93179179566563
+  },
+  "runtime_change": {
+    "baseline": {
+      "settings": {
+        "ctx_size": 2048,
+        "gpu_layers": 0,
+        "temperature": 0,
+        "seed": 17,
+        "max_tokens": 32,
+        "cache_prompt": false,
+        "system_prompt": "Answer in Kinyarwanda. Follow the user's instructions and use only the supplied facts when a passage is given.",
+        "enable_thinking": false,
+        "backend": "transformers",
+        "cpu_memory_mib": 8192,
+        "threads": 4
+      },
+      "version": "torch==2.11.0, transformers==5.10.1, accelerate==1.16.0"
+    },
+    "optimized": {
+      "settings": {
+        "ctx_size": 2048,
+        "gpu_layers": 0,
+        "temperature": 0,
+        "seed": 17,
+        "max_tokens": 32,
+        "cache_prompt": false,
+        "system_prompt": "Answer in Kinyarwanda. Follow the user's instructions and use only the supplied facts when a passage is given.",
+        "enable_thinking": false,
+        "backend": "mlx-lm",
+        "device": "metal"
+      },
+      "version": "mlx==0.32.5, mlx-lm==0.32.2, transformers==5.10.1"
+    }
+  },
+  "median_generated_tokens_per_wall_second": {
+    "baseline": 0.020148803900287768,
+    "optimized": 9.197897360722097,
+    "absolute_change": 9.17774855682181,
+    "percent_change": 45549.843068802365
+  },
+  "quality": {
+    "relevance": {
+      "baseline": 2,
+      "optimized": 2,
+      "absolute_change": 0,
+      "percent_change": 0.0
+    },
+    "instruction_following": {
+      "baseline": 1.8,
+      "optimized": 1.8,
+      "absolute_change": 0.0,
+      "percent_change": 0.0
+    },
+    "language_comprehensibility": {
+      "baseline": 1.8,
+      "optimized": 1.8,
+      "absolute_change": 0.0,
+      "percent_change": 0.0
+    }
+  }
+}

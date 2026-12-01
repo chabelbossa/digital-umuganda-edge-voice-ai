@@ -1,0 +1,8 @@
+{
+  "origin": "measured_asr_error",
+  "input_id": "common_voice_rw_18690051",
+  "reference": "Kagame: Winyitirira ibyo ntavuze. Kandi uzasome neza ubuhamya bwa",
+  "actual_or_perturbed": "kagame winyitirira ibyo navuze kandi uzasome neza ubuhamya bwa",
+  "response_to_reference": "Ubu bwo muntu wavuze bugaragaza ko Kagame ari umuntu utavuga ibyo yifuza ko abandi bamenya cyangwa akenshi akoresha uburyo bw'inyiganya, kandi akaba ariko abasura bose bamenya ko",
+  "response_to_actual_or_perturbed": "Ntabwo wanyereje inyandiko cyangwa ubuhamya wifuza ko nysoma. Ndakora ibyo wifuza kugira ngo nsoze neza, ariko nkeneye ko wanyereze ubuhamya bwo naryo nsoze"
+}
