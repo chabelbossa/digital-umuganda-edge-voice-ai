@@ -1,0 +1,41 @@
+{
+  "stage": "llm",
+  "variant": "baseline",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.11.15",
+    "cpu": "arm",
+    "logical_cpus": 12,
+    "memory_bytes": 19327352832,
+    "packages": {
+      "nemo-toolkit": "2.6.0",
+      "torch": "2.10.0",
+      "psutil": "7.2.2"
+    }
+  },
+  "manifest_sha256": "a9931a79ef68b7cc4a4e6248882cd9b7a5f381d8047cfcc24a366d4e14cbe80e",
+  "model": "/Users/user/Documents/Digital-Umuganda-Assessment/models/gemma-source",
+  "model_bytes": 23919549408,
+  "model_sha256": "26f2cee4292298a3f9f92209643c37c80e34e011381e22434088870d9439a0a0",
+  "inputs": 5,
+  "warmups_per_input": 1,
+  "measured_runs_per_input": 3,
+  "memory_scope": "Process-tree RSS sampled every 25 ms. Shared pages can be counted more than once. GPU-only allocations may be absent.",
+  "load_scope": "Fresh process, OS disk cache uncontrolled. ASR restores local weights after importing NeMo. LLM runs from process spawn to runtime readiness.",
+  "settings": {
+    "ctx_size": 2048,
+    "gpu_layers": 0,
+    "temperature": 0,
+    "seed": 17,
+    "max_tokens": 32,
+    "cache_prompt": false,
+    "system_prompt": "Answer in Kinyarwanda. Follow the user's instructions and use only the supplied facts when a passage is given.",
+    "enable_thinking": false,
+    "backend": "transformers",
+    "cpu_memory_mib": 8192,
+    "threads": 4
+  },
+  "llm_runtime_version": "torch==2.11.0, transformers==5.10.1, accelerate==1.16.0",
+  "token_count_scope": "Generated token IDs after the input prefix; timing includes the local worker request."
+}

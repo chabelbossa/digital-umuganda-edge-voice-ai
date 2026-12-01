@@ -1,0 +1,39 @@
+{
+  "measured_runs": 60,
+  "median_inference_seconds": 0.30984108350094175,
+  "peak_rss_bytes": 1998176256,
+  "memory_sample_coverage": 60,
+  "unstable_output_ids": [],
+  "per_input_median_seconds": {
+    "common_voice_rw_18588169": 0.3171245830017142,
+    "common_voice_rw_18650403": 0.30260629100666847,
+    "common_voice_rw_18650492": 0.3413983329955954,
+    "common_voice_rw_18683351": 0.2830676669982495,
+    "common_voice_rw_18689808": 0.3008647919923533,
+    "common_voice_rw_18689827": 0.3376472920062952,
+    "common_voice_rw_18689866": 0.3160120839893352,
+    "common_voice_rw_18689885": 0.32267033400421496,
+    "common_voice_rw_18689922": 0.3173311249993276,
+    "common_voice_rw_18689926": 0.30916945899662096,
+    "common_voice_rw_18689999": 0.3259696669992991,
+    "common_voice_rw_18690051": 0.29831229100818746,
+    "common_voice_rw_18690179": 0.2972589590062853,
+    "common_voice_rw_18690245": 0.3089486660028342,
+    "common_voice_rw_18690298": 0.3232208749977872,
+    "common_voice_rw_18690385": 0.3117852079885779,
+    "common_voice_rw_18690480": 0.2990118339948822,
+    "common_voice_rw_18690568": 0.28787445899797603,
+    "common_voice_rw_18690648": 0.31051270800526254,
+    "common_voice_rw_18691921": 0.29990600000019185
+  },
+  "errors": {
+    "substitutions": 31,
+    "deletions": 5,
+    "insertions": 2,
+    "reference_words": 166
+  },
+  "wer": 0.2289156626506024,
+  "rtf": 0.04124623198246505,
+  "quality_sample": "first measured transcript per input with other outputs preserved",
+  "load_seconds": 2.014834082991001
+}

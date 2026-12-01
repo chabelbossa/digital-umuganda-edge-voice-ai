@@ -1,0 +1,48 @@
+{
+  "purpose": "Supplementary optimized-only output-length diagnostic; excluded from the matched evaluation.",
+  "input": {
+    "id": "summary",
+    "task": "summarisation",
+    "text": "Vuga aya makuru mu nteruro imwe. Ishuri ryafunguye isomero rishya. Ku munsi wa mbere, abanyeshuri 15 basuye iryo somero.",
+    "expected": "Use one Kinyarwanda sentence. It should retain the opening of a new school library and the 15 student visits on its first day."
+  },
+  "max_tokens": 64,
+  "observations": [
+    {
+      "phase": "warmup",
+      "repetition": 0,
+      "output": "Ishuri ryafunguye isomero rishya, kandi ku munsi wa mbere, abanyeshuri 15 basuye iryo somero.",
+      "seconds": 3.084852874992066,
+      "generated_tokens": 35,
+      "peak_rss_bytes": 823164928,
+      "mlx_peak_allocator_bytes": 7009126800
+    },
+    {
+      "phase": "measured",
+      "repetition": 1,
+      "output": "Ishuri ryafunguye isomero rishya, kandi ku munsi wa mbere, abanyeshuri 15 basuye iryo somero.",
+      "seconds": 2.386365374986781,
+      "generated_tokens": 35,
+      "peak_rss_bytes": 823263232,
+      "mlx_peak_allocator_bytes": 7009133632
+    },
+    {
+      "phase": "measured",
+      "repetition": 2,
+      "output": "Ishuri ryafunguye isomero rishya, kandi ku munsi wa mbere, abanyeshuri 15 basuye iryo somero.",
+      "seconds": 2.4129521249997197,
+      "generated_tokens": 35,
+      "peak_rss_bytes": 823394304,
+      "mlx_peak_allocator_bytes": 7009133632
+    },
+    {
+      "phase": "measured",
+      "repetition": 3,
+      "output": "Ishuri ryafunguye isomero rishya, kandi ku munsi wa mbere, abanyeshuri 15 basuye iryo somero.",
+      "seconds": 2.7067222079931526,
+      "generated_tokens": 35,
+      "peak_rss_bytes": 823361536,
+      "mlx_peak_allocator_bytes": 7009133632
+    }
+  ]
+}

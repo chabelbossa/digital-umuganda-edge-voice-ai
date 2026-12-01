@@ -1,0 +1,26 @@
+{
+  "stage": "asr",
+  "variant": "baseline",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.11.15",
+    "cpu": "arm",
+    "logical_cpus": 12,
+    "memory_bytes": 19327352832,
+    "packages": {
+      "nemo-toolkit": "2.6.0",
+      "torch": "2.10.0",
+      "psutil": "7.2.2"
+    }
+  },
+  "manifest_sha256": "0b47bdf375b0bbf62da20ee9f4a0fde1bb071044627fcd629691bd43321432b4",
+  "model": "/Users/user/Documents/Digital-Umuganda-Assessment/models/mbaza/Mbaza-ASR-Afrivoice-660h.nemo",
+  "model_bytes": 486707200,
+  "model_sha256": "fe4de5a3988e138d4b939bfa3a7cdacb511f2adec21821d78ff4886a22a68d95",
+  "inputs": 20,
+  "warmups_per_input": 1,
+  "measured_runs_per_input": 3,
+  "memory_scope": "Process-tree RSS sampled every 25 ms. Shared pages can be counted more than once. GPU-only allocations may be absent.",
+  "load_scope": "Fresh process, OS disk cache uncontrolled. ASR restores local weights after importing NeMo. LLM runs from process spawn to runtime readiness."
+}

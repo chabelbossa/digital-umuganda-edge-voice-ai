@@ -1,0 +1,10 @@
+{
+  "origin": "measured_asr_error",
+  "input_id": "common_voice_rw_18690051",
+  "reference": "Kagame: Winyitirira ibyo ntavuze. Kandi uzasome neza ubuhamya bwa",
+  "actual_or_perturbed": "kagame winyitirira ibyo navuze kandi uzasome neza ubuhamya bwa",
+  "prompt_to_reference": "Ibyavuzwe: kagame winyitirira ibyo ntavuze kandi uzasome neza ubuhamya bwa\nIkibazo: Ese Kagame yemera ko yavuze ibyo bamwitirira? Subiza Yego cyangwa Oya, ukurikije gusa ibyavuzwe.",
+  "prompt_to_actual_or_perturbed": "Ibyavuzwe: kagame winyitirira ibyo navuze kandi uzasome neza ubuhamya bwa\nIkibazo: Ese Kagame yemera ko yavuze ibyo bamwitirira? Subiza Yego cyangwa Oya, ukurikije gusa ibyavuzwe.",
+  "response_to_reference": "Oya.",
+  "response_to_actual_or_perturbed": "Oya."
+}

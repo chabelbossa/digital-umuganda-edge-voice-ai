@@ -1,0 +1,37 @@
+{
+  "scope": "llm_only",
+  "prompt_file_sha256": "91b245f9a325392f1c698d5f68bb7a071238feee16e63fc3ada69ce32e3b3351",
+  "clips": [],
+  "prompts": [
+    {
+      "id": "read-date",
+      "task": "question_answering",
+      "text": "Soma iyi nyandiko. Inama izaba ku wa Kabiri. Inama izaba ku wuhe munsi?",
+      "expected": "Answer in Kinyarwanda that the meeting is on Tuesday. Check facts against the supplied sentence."
+    },
+    {
+      "id": "read-count",
+      "task": "question_answering",
+      "text": "Keza afite amakayi atanu n'amakaramu abiri. Keza afite amakaramu angahe?",
+      "expected": "Answer in Kinyarwanda that Keza has two pens. Check facts against the supplied sentence."
+    },
+    {
+      "id": "summary",
+      "task": "summarisation",
+      "text": "Vuga aya makuru mu nteruro imwe. Ishuri ryafunguye isomero rishya. Ku munsi wa mbere, abanyeshuri 15 basuye iryo somero.",
+      "expected": "Use one Kinyarwanda sentence. It should retain the opening of a new school library and the 15 student visits on its first day."
+    },
+    {
+      "id": "exact-words",
+      "task": "instruction_following",
+      "text": "Andika gusa amagambo «Murakoze cyane».",
+      "expected": "Output only Murakoze cyane. Treat trailing punctuation as harmless."
+    },
+    {
+      "id": "ordered-names",
+      "task": "instruction_following",
+      "text": "Andika izina Aline ku murongo wa mbere, izina Karisa ku murongo wa kabiri. Andika amazina gusa.",
+      "expected": "Output Aline on the first line and Karisa on the second, with no preamble."
+    }
+  ]
+}

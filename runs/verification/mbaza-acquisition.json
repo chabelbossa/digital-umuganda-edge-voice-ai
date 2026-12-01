@@ -1,0 +1,34 @@
+{
+  "verified_at_utc": "2026-12-01T07:40:55.586267+00:00",
+  "model_author": "Digital Umuganda",
+  "original_repository": "DigitalUmuganda/Mbaza-ASR-Afrivoice-660h",
+  "original_revision": "b0f6082dd0cbeea46e8b99ad01baf0712e41691b",
+  "original_link": "https://huggingface.co/DigitalUmuganda/Mbaza-ASR-Afrivoice-660h",
+  "public_copy_repository": "nextgencodex1/kinyarwanda-ASR",
+  "public_copy_revision": "6112e2eb488dd693a85f65ed424977994b289dbc",
+  "public_copy_file": "Mbaza-ASR-Afrivoice-660h/Mbaza-ASR-Afrivoice-660h.nemo",
+  "public_copy_link": "https://huggingface.co/nextgencodex1/kinyarwanda-ASR/commit/6112e2eb488dd693a85f65ed424977994b289dbc",
+  "license": "CC BY 4.0",
+  "license_link": "https://creativecommons.org/licenses/by/4.0/",
+  "actual_byte_count": 486707200,
+  "actual_sha256": "fe4de5a3988e138d4b939bfa3a7cdacb511f2adec21821d78ff4886a22a68d95",
+  "matches_original_revision_metadata": true,
+  "weights_modified": false,
+  "original_authorized_download": "Original hub unauthenticated access returned 401; bytes obtained from the separate publicly downloadable CC BY 4.0 copy.",
+  "publisher_metadata_endpoint": "https://huggingface.co/api/models/DigitalUmuganda/Mbaza-ASR-Afrivoice-660h/revision/b0f6082dd0cbeea46e8b99ad01baf0712e41691b?blobs=true",
+  "publisher_metadata": {
+    "revision": "b0f6082dd0cbeea46e8b99ad01baf0712e41691b",
+    "license": "cc-by-4.0",
+    "gated": "auto",
+    "pinned_file": {
+      "rfilename": "Mbaza-ASR-Afrivoice-660h.nemo",
+      "blobId": "31e1e7c3612724f24e69681852e10b90a1a28bd8",
+      "size": 486707200,
+      "lfs": {
+        "sha256": "fe4de5a3988e138d4b939bfa3a7cdacb511f2adec21821d78ff4886a22a68d95",
+        "size": 486707200,
+        "pointerSize": 134
+      }
+    }
+  }
+}

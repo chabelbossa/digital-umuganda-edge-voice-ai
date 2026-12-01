@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kinyarwanda input review</title>
+  <style>
+    body { font: 1rem/1.5 system-ui; margin: 2rem auto; padding: 0 1rem; max-width: 53rem; }
+    section, article { margin: 1rem 0; }
+    article { border: 1px solid #b0b0b0; border-radius: .4rem; padding: .8rem; }
+    label, audio, textarea { display: block; }
+    label { margin: .5rem 0; }
+    textarea { width: 100%; min-height: 4rem; box-sizing: border-box; font: inherit; }
+    input[type=text] { display: block; width: min(37rem, 100%); font: inherit; }
+    button { font: inherit; margin: .75rem .25rem 0 0; }
+    summary { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Kinyarwanda input review</h1>
+  <p>Listen to each clip and correct its transcript. Review the prompt wording and expected behavior before exporting either input set.</p>
+  <label>Reviewer name or agreed identifier <input id="reviewer" type="text" autocomplete="name"></label>
+  <label>Permission statement for the selected recordings <textarea id="permission"></textarea></label>
+  <label><input id="permission-checked" type="checkbox"> I checked the source and permission terms for these recordings.</label>
+  <section aria-labelledby="clips-title">
+    <h2 id="clips-title">Audio and transcripts</h2>
+    <div id="clips"></div>
+    <button type="button" id="export-clips">Download reviewed.csv</button>
+  </section>
+  <section aria-labelledby="prompts-title">
+    <h2 id="prompts-title">Prompts and expected behavior</h2>
+    <div id="prompts"></div>
+    <button type="button" id="export-prompts">Download prompts.json</button>
+  </section>
+  <p>The downloads go in the evaluation folder. Use the reviewer name above for the freeze command.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+  <script id="data" type="application/json">__ASSESSMENT_INPUTS__</script>
+  <script>
+    "use strict";
+    const { clips, prompts } = JSON.parse(document.querySelector("#data").textContent);
+    const status = document.querySelector("#status");
+
+    function field(parent, caption, kind, initial = "") {
+      const label = document.createElement("label");
+      const input = document.createElement(kind === "check" ? "input" : "textarea");
+      if (kind === "check") {
+        input.type = "checkbox";
+        label.append(input, " " + caption);
+      } else {
+        label.append(caption, input);
+        input.value = initial;
+      }
+      parent.append(label);
+      return input;
+    }
+
+    const clipEditors = clips.map(clip => {
+      const card = document.createElement("article");
+      const heading = document.createElement("h3");
+      heading.textContent = clip.id + " · " + Number(clip.duration_seconds).toFixed(1) + " s";
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "none";
+      audio.src = clip.play_url;
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "Publisher transcript";
+      const original = document.createElement("p");
+      original.lang = "rw";
+      original.textContent = clip.publisher_transcript;
+      const source = document.createElement("a");
+      source.href = clip.source_url;
+      source.textContent = "Recording source";
+      details.append(summary, original, source);
+      card.append(heading, audio, details);
+      const verified = field(card, "Reviewed transcript", "text", clip.transcript || clip.publisher_transcript);
+      verified.lang = "rw";
+      const confirmed = field(card, "I listened and checked this transcript", "check");
+      document.querySelector("#clips").append(card);
+      return { verified, confirmed };
+    });
+
+    const promptEditors = prompts.map(prompt => {
+      const card = document.createElement("article");
+      const heading = document.createElement("h3");
+      heading.textContent = prompt.id + " · " + prompt.task.replaceAll("_", " ");
+      card.append(heading);
+      const text = field(card, "Kinyarwanda prompt", "text", prompt.text);
+      text.lang = "rw";
+      const expected = field(card, "Expected behavior", "text", prompt.expected);
+      const confirmed = field(card, "I checked the prompt and expected behavior", "check");
+      document.querySelector("#prompts").append(card);
+      return { text, expected, confirmed };
+    });
+
+    function save(name, type, data) {
+      const url = URL.createObjectURL(new Blob([data], { type }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = name + " exported.";
+    }
+
+    document.querySelector("#export-clips").addEventListener("click", () => {
+      const reviewer = document.querySelector("#reviewer").value.trim();
+      const permission = document.querySelector("#permission").value.trim();
+      if (!reviewer || !permission || !document.querySelector("#permission-checked").checked) {
+        status.textContent = "Enter the reviewer and confirm the recording-permission statement.";
+        return;
+      }
+      const missing = clipEditors.findIndex(editor => !editor.confirmed.checked || !editor.verified.value.trim());
+      if (missing !== -1) {
+        status.textContent = "Complete the transcript review for " + clips[missing].id + ".";
+        return;
+      }
+      const keys = Object.keys(clips[0]).filter(key => key !== "play_url");
+      const quoteCsv = value => '"' + String(value).replaceAll('"', '""') + '"';
+      const reviewed = clips.map((clip, index) => ({
+        ...clip, transcript: clipEditors[index].verified.value.trim(),
+        verified_by: reviewer, permission,
+      }));
+      const csv = [keys, ...reviewed.map(clip => keys.map(key => clip[key]))]
+        .map(row => row.map(quoteCsv).join(",")).join("\r\n") + "\r\n";
+      save("reviewed.csv", "text/csv;charset=utf-8", csv);
+    });
+
+    document.querySelector("#export-prompts").addEventListener("click", () => {
+      if (!document.querySelector("#reviewer").value.trim()) {
+        status.textContent = "Enter the reviewer name for the freeze step.";
+        return;
+      }
+      const missing = promptEditors.findIndex(editor => !editor.confirmed.checked ||
+        !editor.text.value.trim() || !editor.expected.value.trim());
+      if (missing !== -1) {
+        status.textContent = "Complete the prompt review for " + prompts[missing].id + ".";
+        return;
+      }
+      const reviewed = prompts.map((prompt, index) => ({
+        ...prompt, text: promptEditors[index].text.value.trim(),
+        expected: promptEditors[index].expected.value.trim(),
+      }));
+      save("prompts.json", "application/json;charset=utf-8", JSON.stringify(reviewed, null, 2) + "\n");
+    });
+  </script>
+</body>
+</html>
