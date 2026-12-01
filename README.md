@@ -2,7 +2,7 @@
 
 **2.79–3.04 seconds from WAV upload to answer in two offline browser tests.** Mbaza transcribes speech on the CPU. Gemma 4-bit generates the answer on Metal. Both models ran on one Apple M3 Pro laptop with 18 GiB of unified memory.
 
-[Watch the narrated demo](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/output/video/Digital-Umuganda-offline-voice-demo.mp4) · [English captions](output/video/demo-en.vtt) · [Read the technical report](output/pdf/Digital-Umuganda-technical-assessment-report.pdf) · [Inspect the raw measurements](runs/) · [Reproduce the setup](#set-up-the-runtimes-and-checkpoints)
+[Watch the narrated demo](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/output/video/Digital-Umuganda-offline-voice-demo.mp4) · [English captions](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/output/video/demo-en.vtt) · [Read the technical report](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/output/pdf/Digital-Umuganda-technical-assessment-report.pdf) · [Inspect the raw measurements](runs/) · [Reproduce the setup](#set-up-the-runtimes-and-checkpoints)
 
 [![Watch the narrated offline demonstration](output/video/demo-cover.png)](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/output/video/Digital-Umuganda-offline-voice-demo.mp4)
 
@@ -13,7 +13,7 @@
 | Gemma weights | 23.92 GB | **6.70 GB** |
 | Standalone Gemma rubric scores | 2.0 relevance / 1.8 instructions / 1.8 comprehensibility | **Same scores** |
 
-The comparison combines local 4-bit quantization with a move from disk-backed BF16 inference to Metal. Mbaza stayed unchanged and recorded **22.89% word error rate** across 20 Kinyarwanda clips. The report documents output truncation, the measurement scope, and how one transcription error changed a downstream answer. [Assessment brief](https://docs.google.com/document/d/12wluHlRFPlUc48LgBeIe7jVz2Jgr2wiI/edit) · [Evidence status](docs/status.md).
+The comparison combines local 4-bit quantization with a move from disk-backed BF16 inference to Metal. Mbaza stayed unchanged and recorded **22.89% word error rate** across 20 Kinyarwanda clips. The report documents output truncation, the measurement scope, and how one transcription error changed a downstream answer. [Assessment brief](https://docs.google.com/document/d/12wluHlRFPlUc48LgBeIe7jVz2Jgr2wiI/edit) · [Evidence status](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/docs/status.md).
 
 ## Set up the runtimes and checkpoints
 
@@ -40,7 +40,7 @@ Request access and download the pinned archive in an authenticated browser. The 
 
 With an authorized Hugging Face CLI session, run the same command without `--from-file`. After downloading the assets, use the macOS profile to keep loopback available and deny outbound network connections.
 
-For the measured run, the publisher's Hugging Face endpoint returned HTTP 401 without account authorization. I downloaded a separate public copy of the Digital Umuganda CC BY 4.0 weights, verified its 486,707,200 bytes and SHA-256 against the publisher's pinned revision, and imported it unchanged. The acquisition record documents both revisions. [Acquisition record](runs/verification/mbaza-acquisition.json) · [Publisher weight metadata](https://huggingface.co/api/models/DigitalUmuganda/Mbaza-ASR-Afrivoice-660h/revision/b0f6082dd0cbeea46e8b99ad01baf0712e41691b?blobs=true) · [Public copy](https://huggingface.co/nextgencodex1/kinyarwanda-ASR/commit/6112e2eb488dd693a85f65ed424977994b289dbc) · [License](https://creativecommons.org/licenses/by/4.0/).
+For the measured run, the publisher's Hugging Face endpoint returned HTTP 401 without account authorization. I downloaded a separate public copy of the Digital Umuganda CC BY 4.0 weights, verified its 486,707,200 bytes and SHA-256 against the publisher's pinned revision, and imported it unchanged. The acquisition record documents both revisions. [Acquisition record](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/runs/verification/mbaza-acquisition.json) · [Publisher weight metadata](https://huggingface.co/api/models/DigitalUmuganda/Mbaza-ASR-Afrivoice-660h/revision/b0f6082dd0cbeea46e8b99ad01baf0712e41691b?blobs=true) · [Public copy](https://huggingface.co/nextgencodex1/kinyarwanda-ASR/commit/6112e2eb488dd693a85f65ed424977994b289dbc) · [License](https://creativecommons.org/licenses/by/4.0/).
 
 ```sh
 download=$(mktemp -d)
@@ -60,13 +60,13 @@ sandbox-exec -f tools/offline-macos.sb .gemma-mlx-venv/bin/mlx_lm convert \
 
 MLX preserves Gemma's text path and omits audio and vision parameters during conversion. The app sends text from Mbaza to Gemma in both configurations. Quantized layers use affine 4-bit weights in groups of 64. Other parameters remain BF16 where supported. The actual converter log and SHA-256 of the two output shards are recorded in the local transformation evidence.
 
-Mbaza uses FP32 on CPU with NeMo 2.6.0 and PyTorch 2.10.0. A separate offline inference checked the parameter dtypes, preprocessor and encoder outputs, and decoder logits. [Precision probe](runs/verification/mbaza-precision.json).
+Mbaza uses FP32 on CPU with NeMo 2.6.0 and PyTorch 2.10.0. A separate offline inference checked the parameter dtypes, preprocessor and encoder outputs, and decoder logits. [Precision probe](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/runs/verification/mbaza-precision.json).
 
 ## Reproduce the evaluation inputs
 
 The ASR subset comes from the Kinyarwanda test split of Mozilla Common Voice 22.0, distributed under CC0. Each selected audio–transcript pair has at least two positive human validation votes and zero negative votes. The public metadata identifies the community validation process and vote counts. Individual validator names are unavailable. The sampling procedure selects distinct speaker IDs by duration and votes, converts the clips to 16 kHz mono PCM, and stores no speaker IDs in the review sheet. [Pinned data release](https://huggingface.co/datasets/fsicoli/common_voice_22_0/tree/ae911de250fe9375d08e2daa2105b671d659d446) · [Common Voice validation method](https://arxiv.org/abs/1912.06670).
 
-The repository includes the [frozen manifest](evaluation/frozen.json) and the [published transcript and validation records](evaluation/audio/common-voice/review.csv). Download the source clips directly from the pinned Common Voice revision during setup. Stage them in a temporary directory, then copy only the selected WAVs to the manifest's expected location. The manifest verifies every audio SHA-256 before evaluation.
+The repository includes the [frozen manifest](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/evaluation/frozen.json) and the [published transcript and validation records](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/evaluation/audio/common-voice/review.csv). Download the source clips directly from the pinned Common Voice revision during setup. Stage them in a temporary directory, then copy only the selected WAVs to the manifest's expected location. The manifest verifies every audio SHA-256 before evaluation.
 
 ```sh
 audio_stage=$(mktemp -d)
@@ -77,7 +77,7 @@ cp "$audio_stage"/common-voice/*.wav evaluation/audio/common-voice/
 .venv/bin/python -c 'from pathlib import Path; from voice_assessment.inputs import load_frozen; print(len(load_frozen(Path("evaluation/frozen.json"))["clips"]), "verified clips")'
 ```
 
-The [LLM manifest](evaluation/llm-frozen.json) was frozen independently before benchmarking. It contains five prompts across factual question answering, summarization and instruction following. For another ASR set, put the WAVs and review CSV under `evaluation/` and record the source, permission and manual verifier for each clip before freezing.
+The [LLM manifest](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/evaluation/llm-frozen.json) was frozen independently before benchmarking. It contains five prompts across factual question answering, summarization and instruction following. For another ASR set, put the WAVs and review CSV under `evaluation/` and record the source, permission and manual verifier for each clip before freezing.
 
 ## Measure and score the models
 
@@ -150,4 +150,4 @@ If ASR produces zero errors, supply a documented `--perturbation` so the illustr
 
 ## Package the evidence
 
-The repository includes the frozen manifests, raw observations, quality sheets, model transformation, technical report, browser traces and [effort log](docs/effort.md). The demo uses synthetic English narration. Assessment audio stays at its authorised source. Run the automated checks with `.venv/bin/python -m unittest discover -s tests -v`. Use the included model digests and browser traces to verify the standalone and end-to-end results independently.
+The repository includes the frozen manifests, raw observations, quality sheets, model transformation, technical report, browser traces and [effort log](https://raw.githubusercontent.com/chabelbossa/digital-umuganda-edge-voice-ai/assessment-submission/docs/effort.md). The demo uses synthetic English narration. Assessment audio stays at its authorised source. Run the automated checks with `.venv/bin/python -m unittest discover -s tests -v`. Use the included model digests and browser traces to verify the standalone and end-to-end results independently.
