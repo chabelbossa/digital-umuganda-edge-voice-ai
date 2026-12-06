@@ -1,32 +1,47 @@
 const form = document.querySelector("#voice");
+const audio = document.querySelector("#audio");
 const status = document.querySelector("#status");
 const results = document.querySelector("#results");
+const emptyState = document.querySelector("#empty-state");
+const transcript = document.querySelector("#transcript");
+const reply = document.querySelector("#response");
 const submit = form.querySelector('button[type="submit"]');
 const clear = form.querySelector('button[type="reset"]');
 
+function showStatus(message, state) {
+  status.textContent = message;
+  status.dataset.state = state;
+}
+
 fetch("/api/configuration")
-  .then(response => response.json())
+  .then(response => {
+    if (!response.ok) throw new Error("Configuration unavailable");
+    return response.json();
+  })
   .then(({ variant }) => {
     document.querySelector("#model").textContent = "Model configuration: " + variant;
   })
   .catch(() => {
-    status.textContent = "Could not reach the local app.";
+    document.querySelector("#model").textContent = "Could not reach the local app.";
   });
 
 function resetResults() {
   results.hidden = true;
-  document.querySelector("#transcript").textContent = "";
-  document.querySelector("#response").textContent = "";
-  status.textContent = "";
+  emptyState.hidden = false;
+  transcript.textContent = "";
+  reply.textContent = "";
+  showStatus("", "");
 }
 
 form.addEventListener("reset", resetResults);
 form.addEventListener("submit", async event => {
   event.preventDefault();
   resetResults();
-  const file = document.querySelector("#audio").files[0];
+  const file = audio.files[0];
   if (!file) return;
-  status.textContent = "Transcribing and generating locally…";
+  showStatus("Transcribing and generating locally…", "processing");
+  form.setAttribute("aria-busy", "true");
+  audio.disabled = true;
   submit.disabled = true;
   clear.disabled = true;
   const started = performance.now();
@@ -38,17 +53,20 @@ form.addEventListener("submit", async event => {
     });
     const data = await response.json();
     if (!response.ok) {
-      status.textContent = data.error;
+      showStatus(data.error, "error");
       return;
     }
-    document.querySelector("#transcript").textContent = data.transcript;
-    document.querySelector("#response").textContent = data.response;
-    status.textContent = "Completed in " + ((performance.now() - started) / 1000).toFixed(2) + " s.";
+    transcript.textContent = data.transcript;
+    reply.textContent = data.response;
+    emptyState.hidden = true;
     results.hidden = false;
+    showStatus("Completed in " + ((performance.now() - started) / 1000).toFixed(2) + " s.", "success");
   } catch (error) {
-    status.textContent = "The local app could not process this request.";
+    showStatus("The local app could not process this request.", "error");
   } finally {
+    audio.disabled = false;
     submit.disabled = false;
     clear.disabled = false;
+    form.removeAttribute("aria-busy");
   }
 });

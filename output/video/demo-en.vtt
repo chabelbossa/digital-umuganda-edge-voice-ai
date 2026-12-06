@@ -1,46 +1,67 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:05.075
-An offline Kinyarwanda voice app, running on one M3 Pro laptop.
+00:00.781 --> 00:07.607
+I built an offline Kinyarwanda voice app
+that runs on a Mac with an M3 Pro.
 
-00:00:05.375 --> 00:00:10.425
-The optimized pipeline took about three seconds from audio upload to answer.
+00:08.096 --> 00:13.281
+It turns speech into a written reply
+on the same machine.
 
-00:00:10.875 --> 00:00:16.050
-Watch a real upload with internet access blocked for the app and both models.
+00:14.498 --> 00:16.118
+I upload an audio file.
 
-00:00:16.350 --> 00:00:22.200
-Mbaza transcribes the audio. Gemma then generates a reply from that transcript.
+00:16.531 --> 00:20.813
+Mbaza transcribes it. Gemma uses
+that transcript to generate a reply.
 
-00:00:22.650 --> 00:00:26.450
-Clearing the result brings the app back to the upload screen.
+00:21.227 --> 00:23.922
+Outbound connections are blocked.
 
-00:00:26.750 --> 00:00:32.000
-The second recording uses the same running process, with both models still loaded.
+00:24.509 --> 00:27.509
+I clear the result and run a second clip.
 
-00:00:32.450 --> 00:00:36.875
-Invalid and silent WAV files get specific error messages.
+00:27.781 --> 00:29.596
+Both models stay loaded.
 
-00:00:37.175 --> 00:00:40.175
-The user can clear the error and continue.
+00:29.890 --> 00:33.759
+The app distinguishes an unreadable file
+from a silent recording
 
-00:00:40.625 --> 00:00:46.800
-The same two clips took about twenty-six minutes each with the reference checkpoint and disk offload.
+00:33.759 --> 00:36.227
+and shows how to try again.
 
-00:00:47.100 --> 00:00:53.800
-Four-bit Gemma on Metal completed them in 3.04 and 2.79 seconds.
+00:37.150 --> 00:41.879
+The benchmark uses the same two clips
+and a 32-token cap.
 
-00:00:54.250 --> 00:00:59.050
-Local quantization reduced the Gemma weights by 72 percent.
+00:42.161 --> 00:46.368
+The CPU-and-disk reference takes
+about 26 minutes per clip.
 
-00:00:59.350 --> 00:01:06.850
-Median generation fell to 1.15 seconds across five fixed prompts, with the same rubric scores.
+00:46.661 --> 00:50.313
+Four-bit Gemma on Metal takes
+about three seconds.
 
-00:01:07.300 --> 00:01:12.775
-Speed is only part of the result. Here, speech recognition drops a negation.
+00:51.270 --> 00:55.216
+Local conversion cuts the size
+of the model weights by 72 percent.
 
-00:01:13.075 --> 00:01:22.150
-Asked to extract the word, Gemma repeats the recognized form. On twenty clips, Mbaza's word error rate was about twenty-three percent.
+00:55.466 --> 00:59.400
+Across five prompts, median generation time
+falls to just over one second.
 
-00:01:22.600 --> 00:01:29.675
-The repository includes the report, raw measurements, and instructions to reproduce both configurations.
+00:59.400 --> 01:02.890
+The two configurations receive the same
+scores on the evaluation rubric.
+
+01:03.781 --> 01:06.118
+Here, Mbaza drops a negation.
+
+01:06.368 --> 01:11.074
+Asked to copy that word, Gemma repeats
+the transcription error.
+
+01:12.042 --> 01:17.531
+The GitHub repository has the code, report,
+and raw measurements to reproduce the tests.
