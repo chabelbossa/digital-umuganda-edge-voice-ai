@@ -50,9 +50,9 @@ The recorded Gemma download ran from approximately 02:11 to 03:26 local time. Th
 
 - The BF16 demonstration ran from about 08:43 to 09:36 local time, mostly unattended inference. The browser recorded two successful matched interactions in 1,564.95 s and 1,578.03 s. Both preceding invalid-input checks were rejected as expected.
 - Ran an optimized-only 64-token voice diagnostic and captured the browser screencast. Tested both a literal extraction question and a broader yes/no question against a real ASR error. The literal answer changed, while the yes/no answer stayed the same.
-- Used Codex to verify the evidence, update the report and produce the edited video. The elapsed window through end-to-end testing was about 8 hours 10 minutes including setup, download waits and inference. The assessment files are prepared for local review and the application form remains unsubmitted.
+- Used Codex to verify the evidence and update the report. The elapsed window through end-to-end testing was about 8 hours 10 minutes including setup, download waits and inference. The assessment files are prepared for local review and the application form remains unsubmitted.
 
 ## December 1, 2026 · submission repository
 
-- Added a 90-second edit using real browser captures, with a separate label for the 64-token replay and the matched 32-token results. Codex assisted with the edit.
+- Added a video with browser captures, with a separate label for the 64-token replay and the matched 32-token results.
 - Regenerated the 20 expected clips from the pinned source in a separate checkout and verified their hashes. The repository links to that source and includes the exact manifest and transcript review sheet.
